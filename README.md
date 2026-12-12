@@ -1,81 +1,52 @@
-# 🎥 **Vidly – Enterprise-Grade Video Conferencing Platform**
+# Vidly: a video meeting app built with Next.js and Stream
 
-A **production-ready Zoom-style application** engineered with the latest **Next.js** and **TypeScript** stack.  
-Vidly delivers **secure, low-latency video conferencing**, intelligent meeting management, and an elegant, responsive interface designed for modern collaboration.
+A Zoom-style web app for starting, scheduling and joining video meetings. I built it to learn how a real-time product fits together: auth, a video SDK, server actions and a responsive UI.
 
----
+**Stack:** Next.js 14 (App Router) · TypeScript · Clerk (sign-in) · Stream Video React SDK · Tailwind CSS + shadcn/ui
 
-## 🚀 Overview
+## What you can do
 
-Vidly is a **full-stack real-time communication platform** that mirrors the sophistication of leading enterprise video tools.  
-It demonstrates **scalable architecture**, **type-safe development**, and **pixel-perfect UI** while remaining completely open-source.
+- **Start a meeting now** or **schedule one** for a date and time, and copy its invite link.
+- **Join by link**, with a setup screen to check camera and mic first.
+- **In the call:** mute, camera on/off, screen sharing, recording, grid or speaker layout, and a participant list.
+- **Personal room:** a fixed link you can reuse.
+- **Upcoming, previous and recordings** pages that list your meetings and saved recordings.
 
-Key highlights:
+Video, screen sharing and recording run on Stream's infrastructure; sign-in and sessions are handled by Clerk.
 
-- **Instant & Scheduled Meetings** – launch or plan sessions in seconds.
-- **Advanced Host Controls** – recording, screen sharing, granular permissions.
-- **Enterprise-grade Security** – end-to-end encryption with robust authentication.
-- **Cross-Device Responsiveness** – seamless experience on desktop, tablet, and mobile.
+## Project layout
 
----
+```
+app/(auth)            sign-in and sign-up pages (Clerk)
+app/(root)/(home)     home, upcoming, previous, recordings, personal room
+app/(root)/meeting    the meeting page: setup screen, then the call
+actions/              server action that issues Stream user tokens
+components/ui/        meeting cards, modals, call list, meeting room
+hooks/                fetch calls and a single call from Stream
+providers/            Stream video client provider
+```
 
-## 🏗️ Architecture & Tech Stack
+## Run it locally
 
-| Layer                 | Technology & Purpose                                                                                       |
-|-----------------------|------------------------------------------------------------------------------------------------------------|
-| **Framework**         | [Next.js 15+](https://nextjs.org/) – App Router, Server & Client Components, Edge-ready SSR for performance |
-| **Language**          | [TypeScript](https://www.typescriptlang.org/) – Strict type-safety across the entire codebase               |
-| **Authentication**    | [Clerk](https://clerk.com/) – Password & social logins, session handling, secure tokens                     |
-| **Video / Chat Infra** | [Stream](https://getstream.io/) – WebRTC-powered, ultra-low-latency video & chat                           |
-| **UI / Styling**      | [Shadcn/UI](https://ui.shadcn.com/) + [Tailwind CSS](https://tailwindcss.com/) – Accessible, modern design  |
-| **State Management**  | React hooks, Context API, Next.js Server Actions for predictable data flow                                  |
-| **Deployment**        | [Vercel](https://vercel.com/) – Serverless edge network for global scalability                              |
+Create `.env.local` with:
 
----
+```
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+NEXT_PUBLIC_STREAM_API_KEY=
+STREAM_SECRET_KEY=
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
 
-## ✨ Core Capabilities
+Then:
 
-### 🔹 Meeting Creation & Participation
-- **One-Click Meetings**: Start sessions instantly with device pre-checks.  
-- **Personal Room**: Persistent, shareable meeting link for ad-hoc conversations.  
-- **Join via Link**: Effortlessly join external meetings through a secure URL.
+```bash
+npm install
+npm run dev
+```
 
-### 🔹 In-Meeting Experience
-- **Audio/Video Controls**: Toggle mic and camera with zero-lag feedback.  
-- **Screen & App Sharing**: Present entire screens or individual applications.  
-- **Cloud Recording**: Capture sessions for on-demand playback.  
-- **Dynamic Layouts**: Switch between grid, speaker, or spotlight modes.  
-- **Live Reactions**: Real-time emoji responses to keep meetings interactive.
-
-### 🔹 Host & Participant Management
-- **Participant Directory**: View, pin, spotlight, or remove attendees.  
-- **Permission Control**: Grant or revoke sharing, muting, and presentation rights.
-
-### 🔹 Scheduling & History
-- **Future Meetings**: Schedule with precise date/time and calendar-ready invites.  
-- **Upcoming Dashboard**: Centralized view of all planned sessions.  
-- **Past Sessions & Recordings**: Searchable archive with full metadata and downloadable files.
-
-### 🔹 Reliability & Security
-- **Low-Latency Streaming**: Stream’s WebRTC infrastructure ensures crystal-clear audio/video.  
-- **End-to-End Protection**: Clerk-based authentication, HTTPS, and secure tokens safeguard data.  
-- **Horizontal Scalability**: Serverless APIs and edge deployment handle high-traffic spikes effortlessly.
-
-### 🔹 Responsive Design
-- **Mobile-First Approach**: Optimized for smartphones, tablets, and ultra-wide displays.
+Open http://localhost:3000.
 
 ---
 
-## 🧩 Engineering Highlights
-- **Clean, Modular Codebase**: Emphasizes separation of concerns and reusable components.
-- **Type-Safe Endpoints**: Ensures reliability across client, server, and API layers.
-- **Real-Time Updates**: Instant UI feedback powered by websockets and webhooks.
-- **CI/CD Ready**: Compatible with GitHub Actions, Vercel deployments, and containerized workflows.
-
----
-
-## 👤 Author
-- **Name**: pravin
-- **Email**: [kumar02pravin@gmail.com](mailto:kumar02pravin@gmail.com)
-- **GitHub**: [@piku020505](https://github.com/piku020505)
-
+*Author: Pravin Kumar Mahato · [GitHub](https://github.com/piku020505)*
